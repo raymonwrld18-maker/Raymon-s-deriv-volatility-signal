@@ -203,11 +203,11 @@ def api_status():
         return jsonify(state)
 
 
-if __name__ == "__main__":
-    threading.Thread(
-        target=deriv_connection,
-        daemon=True
-    ).start()
+threading.Thread(
+    target=deriv_connection,
+    daemon=True
+).start()
 
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
   
